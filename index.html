@@ -37,13 +37,19 @@ const S="FBOUy9KFj7SLcnBNyD1KCQ==",I="URGQlTtshpm7iiTw",N=600000,D="c/i7UGc9ELL4
 const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 async function derive(pw){const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
  return crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(S),iterations:N,hash:'SHA-256'},base,{name:'AES-GCM',length:256},true,['decrypt'])}
-async function open(key){const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(I)},key,b64(D));const html=Z?await new Response(new Blob([pt]).stream().pipeThrough(new DecompressionStream('gzip'))).text():new TextDecoder().decode(pt);document.open();document.write(html);document.close()}
+async function open(key){const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(I)},key,b64(D));const html=Z?await new Response(new Blob([pt]).stream().pipeThrough(new DecompressionStream('gzip'))).text():new TextDecoder().decode(pt);document.open();document.write(html);document.close();addBack()}
+/* back to Lyra: a small floating button, so the page can be left on phones (no browser back button there) */
+function addBack(){try{const d=document;if(d.getElementById('lyraBack'))return;const st=d.createElement('style');st.textContent='#lyraBack{position:fixed;z-index:2147483000;top:calc(10px + env(safe-area-inset-top));left:calc(10px + env(safe-area-inset-left));display:flex;align-items:center;gap:4px;height:36px;padding:0 13px 0 10px;border-radius:18px;border:1px solid rgba(255,255,255,.18);background:rgba(15,27,45,.62);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);color:#eef3fa;font:600 14px/1 "Noto Sans SC","PingFang SC",system-ui,sans-serif;text-decoration:none;box-shadow:0 6px 18px -8px rgba(0,0,0,.6);transition:transform .2s,opacity .25s;-webkit-tap-highlight-color:transparent}#lyraBack:active{transform:scale(.94)}#lyraBack svg{width:18px;height:18px}#lyraBack.dim{opacity:.35}@media print{#lyraBack{display:none}}';
+  d.head.appendChild(st);const a=d.createElement('a');a.id='lyraBack';a.href='/';a.setAttribute('aria-label','返回 Lyra');
+  a.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>Lyra';
+  a.addEventListener('click',e=>{const ref=d.referrer;let same=false;try{same=ref&&new URL(ref).origin===location.origin}catch(_){}if(same&&history.length>1){e.preventDefault();history.back()}});
+  d.body.appendChild(a);let y=0,t=null;addEventListener('scroll',()=>{const n=scrollY;a.classList.toggle('dim',n>y&&n>120);y=n;clearTimeout(t);t=setTimeout(()=>a.classList.remove('dim'),900)},{passive:true})}catch(e){}}
 async function tryStored(){try{const r=localStorage.getItem(K);if(!r)return;const key=await crypto.subtle.importKey('raw',b64(r),'AES-GCM',true,['decrypt']);await open(key)}catch(e){try{localStorage.removeItem(K)}catch(_){}}}
 document.getElementById('lf').addEventListener('submit',async ev=>{ev.preventDefault();const e=document.getElementById('e'),b=document.getElementById('b');e.textContent='';b.disabled=true;b.textContent='解密中…';
  try{const key=await derive(document.getElementById('pw').value);
   if(document.getElementById('rm').checked){const raw=new Uint8Array(await crypto.subtle.exportKey('raw',key));try{localStorage.setItem(K,btoa(String.fromCharCode(...raw)))}catch(_){}}
   await open(key)}catch(err){e.textContent='密码不对，再试一次。';b.disabled=false;b.textContent='进入'}});
-tryStored();
+addBack();tryStored();
 }
 </script>
 </body>
