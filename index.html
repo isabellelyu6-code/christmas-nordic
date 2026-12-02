@@ -54,7 +54,8 @@ function addBack(){try{const d=document;if(d.getElementById('lyraBack'))return;c
    +'#lyraBack.fixed0{position:fixed;top:calc(10px + env(safe-area-inset-top));left:calc(10px + env(safe-area-inset-left));z-index:2147483000;margin:0}'
    +'#lyraBack svg,#lyraBack2 svg{width:17px;height:17px}#lyraBack:active,#lyraBack2:active{transform:scale(.92)}'
    +'#lyraBack2{position:fixed;z-index:2147483000;left:calc(14px + env(safe-area-inset-left));bottom:calc(16px + env(safe-area-inset-bottom));width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(255,255,255,.18);background:rgba(15,27,45,.7);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);color:#eef3fa;box-shadow:0 8px 22px -8px rgba(0,0,0,.7);opacity:0;transform:translateY(12px) scale(.9);pointer-events:none;transition:opacity .25s,transform .3s cubic-bezier(.3,1.3,.5,1)}'
-   +'#lyraBack2.on{opacity:1;transform:none;pointer-events:auto}@media print{#lyraBack,#lyraBack2{display:none}}';
+   +'#lyraBack2.on{opacity:1;transform:none;pointer-events:auto}@media print{#lyraBack,#lyraBack2{display:none}}'
+   +'#tabs>#syncPill,#tabs>#rfBtn,#tabs>#editBtn{flex:none}';
   d.head.appendChild(st);
   const go=e=>{e.preventDefault();location.href=location.origin+'/'};
   const ch='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>';
