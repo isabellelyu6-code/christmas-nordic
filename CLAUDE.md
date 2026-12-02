@@ -1,0 +1,5 @@
+# 圣诞北欧！
+
+- `index.html` is an encrypted wrapper: the trip page is decrypted in the browser and written with `document.write`.
+- Keep the **back-to-Lyra button** when you rebuild `index.html`: the `addBack()` function in the wrapper script, the call `addBack()` right after `document.close()` in `open()`, and the `addBack();` before `tryStored();`. On phones (home-screen app) there is no browser back button, so without it the page can't be left. The button always opens the Lyra home page (`location.origin + '/'`).
+- Bump the cache name `V` in `sw.js` when the page changes.
