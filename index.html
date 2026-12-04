@@ -7,11 +7,12 @@
 <title>圣诞北欧！</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0f1b2d">
+<meta name="color-scheme" content="dark">
 <link rel="apple-touch-icon" href="icon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="圣诞北欧！">
 <style>
-:root{color-scheme:dark}*{box-sizing:border-box}
+:root{color-scheme:dark}html{background:var(--bg,#0f1b2d)}*{box-sizing:border-box}
 body{margin:0;background:var(--bg,#0f1b2d);color:var(--ink,#eef3fa);font:16px/1.6 "Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;display:grid;place-items:center;min-height:100vh;padding:24px}
 form{width:min(400px,100%);background:var(--card,#152439);border:1px solid var(--line,#263b58);border-radius:16px;padding:28px}
 h1{font-family:"Noto Serif SC","Songti SC",serif;font-size:28px;margin:0 0 4px}p{color:var(--mut,#9fb1c9);margin:0 0 18px;font-size:14px}
@@ -48,7 +49,7 @@ async function derive(pw){const base=await crypto.subtle.importKey('raw',new Tex
  return crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(S),iterations:N,hash:'SHA-256'},base,{name:'AES-GCM',length:256},true,['decrypt'])}
 /* the trip page follows the Lyra theme (same address, same saved theme) and fades in */
 function themeCss(){try{const t=JSON.parse(localStorage.getItem('lyra-theme')||'null');if(!t||!t.v)return'';const v=t.v,m={'--bg':v['--bg'],'--panel':v['--card'],'--panel2':v['--card2'],'--line':v['--line'],'--sea':v['--bg2'],'--acc':v['--acc'],'--ink':v['--ink'],'--mute':v['--mut']};let c=':root:not([data-skin]){';for(const k in m)if(m[k])c+=k+':'+m[k]+';';if(v['--bg'])c+='--grid:color-mix(in srgb,'+v['--bg']+' 70%,'+(v['--card']||v['--bg'])+');';return c+'}'}catch(e){return''}}
-function inject(h){const css='<style id="lyraTheme">'+themeCss()+'@keyframes lyin{from{opacity:0}}body{animation:lyin .45s ease-out both}html.lyleave body{opacity:0;transition:opacity .17s ease-in}@media(prefers-reduced-motion:reduce){body{animation:none}}</style>';const m=h.match(/<head[^>]*>/i);return m?h.replace(m[0],m[0]+css):css+h}
+function inject(h){const css='<meta name="color-scheme" content="dark"><style id="lyraTheme">html{background:var(--bg,#0f1b2d)}'+themeCss()+'@keyframes lyin{from{opacity:0}}body{animation:lyin .45s ease-out both}html.lyleave body{opacity:0;transition:opacity .17s ease-in}@media(prefers-reduced-motion:reduce){body{animation:none}}</style>';const m=h.match(/<head[^>]*>/i);return m?h.replace(m[0],m[0]+css):css+h}
 async function open(key){const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(I)},key,b64(D));const html=Z?await new Response(new Blob([pt]).stream().pipeThrough(new DecompressionStream('gzip'))).text():new TextDecoder().decode(pt);document.body.classList.add('out');await new Promise(r=>setTimeout(r,document.documentElement.className?0:180));document.open();document.write(inject(html));document.close();addBack()}
 const unck=()=>{document.documentElement.className='';document.getElementById('pw').focus()};
 /* back to Lyra: a button above the page title (in the page, not on top of it); once that scrolls away,
