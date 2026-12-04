@@ -12,22 +12,23 @@
 <meta name="apple-mobile-web-app-title" content="圣诞北欧！">
 <style>
 :root{color-scheme:dark}*{box-sizing:border-box}
-body{margin:0;background:#0f1b2d;color:#eef3fa;font:16px/1.6 "Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;display:grid;place-items:center;min-height:100vh;padding:24px}
-form{width:min(400px,100%);background:#152439;border:1px solid #263b58;border-radius:16px;padding:28px}
-h1{font-family:"Noto Serif SC","Songti SC",serif;font-size:28px;margin:0 0 4px}p{color:#9fb1c9;margin:0 0 18px;font-size:14px}
-input[type=password]{width:100%;font:inherit;font-size:16px;padding:12px;border-radius:10px;border:1px solid #263b58;background:#0b1524;color:#eef3fa}
-input:focus-visible,button:focus-visible{outline:2px solid #86d9c3;outline-offset:2px}
-label.r{display:flex;gap:8px;align-items:center;margin-top:12px;color:#9fb1c9;font-size:14px}
-button{margin-top:16px;width:100%;min-height:48px;font:inherit;font-weight:700;border-radius:10px;border:0;background:#86d9c3;color:#08261b;cursor:pointer}
+body{margin:0;background:var(--bg,#0f1b2d);color:var(--ink,#eef3fa);font:16px/1.6 "Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;display:grid;place-items:center;min-height:100vh;padding:24px}
+form{width:min(400px,100%);background:var(--card,#152439);border:1px solid var(--line,#263b58);border-radius:16px;padding:28px}
+h1{font-family:"Noto Serif SC","Songti SC",serif;font-size:28px;margin:0 0 4px}p{color:var(--mut,#9fb1c9);margin:0 0 18px;font-size:14px}
+input[type=password]{width:100%;font:inherit;font-size:16px;padding:12px;border-radius:10px;border:1px solid var(--line,#263b58);background:var(--bg2,#0b1524);color:var(--ink,#eef3fa)}
+input:focus-visible,button:focus-visible{outline:2px solid var(--acc,#86d9c3);outline-offset:2px}
+label.r{display:flex;gap:8px;align-items:center;margin-top:12px;color:var(--mut,#9fb1c9);font-size:14px}
+button{margin-top:16px;width:100%;min-height:48px;font:inherit;font-weight:700;border-radius:10px;border:0;background:var(--acc,#86d9c3);color:#08261b;cursor:pointer}
 #e{color:#f0b47c;min-height:1.5em;margin-top:12px;font-size:14px}
 form{animation:fin .5s cubic-bezier(.22,.8,.24,1) both}@keyframes fin{from{opacity:0;transform:translateY(8px)}}
 #sp{display:none;text-align:center}
 .ck form{display:none}.ck #sp{display:block;animation:fin .6s .15s cubic-bezier(.22,.8,.24,1) both}
-#sp b{display:block;font-family:"Noto Serif SC","Songti SC",serif;font-size:34px;font-weight:900;letter-spacing:.04em;background:linear-gradient(100deg,#86d9c3,#eef3fa 45%,#e9b0c2);-webkit-background-clip:text;background-clip:text;color:transparent}
-#sp i{display:block;width:64px;height:2px;margin:16px auto 0;border-radius:2px;background:linear-gradient(90deg,transparent,#86d9c3,transparent);background-size:200% 100%;animation:sh 1.2s linear infinite}@keyframes sh{from{background-position:100% 0}to{background-position:-100% 0}}
+#sp b{display:block;font-family:"Noto Serif SC","Songti SC",serif;font-size:34px;font-weight:900;letter-spacing:.04em;background:linear-gradient(100deg,var(--acc,#86d9c3),var(--ink,#eef3fa) 45%,#e9b0c2);-webkit-background-clip:text;background-clip:text;color:transparent}
+#sp i{display:block;width:64px;height:2px;margin:16px auto 0;border-radius:2px;background:linear-gradient(90deg,transparent,var(--acc,#86d9c3),transparent);background-size:200% 100%;animation:sh 1.2s linear infinite}@keyframes sh{from{background-position:100% 0}to{background-position:-100% 0}}
 .out{animation:fo .25s ease forwards}@keyframes fo{to{opacity:0}}
 </style>
 <script>try{for(var i=0;i<localStorage.length;i++)if(localStorage.key(i).indexOf('trip-key-')===0){document.documentElement.className='ck';break}}catch(e){}</script>
+<script>try{var t=JSON.parse(localStorage.getItem('lyra-theme')||'null');if(t&&t.v){var r=document.documentElement.style;for(var k in t.v)r.setProperty(k,t.v[k]);var m=document.querySelector('meta[name=theme-color]');if(m&&t.v['--bg'])m.content=t.v['--bg']}}catch(e){}</script>
 </head>
 <body>
 <div id="sp"><b>圣诞北欧！</b><i></i></div>
@@ -45,7 +46,10 @@ const S="wM1toEdlTTb1E+lgHzn2VQ==",I="YbEm/3qoztS+tE/6",N=600000,D="q4DhUwPebUNb
 const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 async function derive(pw){const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
  return crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(S),iterations:N,hash:'SHA-256'},base,{name:'AES-GCM',length:256},true,['decrypt'])}
-async function open(key){const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(I)},key,b64(D));const html=Z?await new Response(new Blob([pt]).stream().pipeThrough(new DecompressionStream('gzip'))).text():new TextDecoder().decode(pt);document.body.classList.add('out');await new Promise(r=>setTimeout(r,document.documentElement.className?0:180));document.open();document.write(html);document.close();addBack()}
+/* the trip page follows the Lyra theme (same address, same saved theme) and fades in */
+function themeCss(){try{const t=JSON.parse(localStorage.getItem('lyra-theme')||'null');if(!t||!t.v)return'';const v=t.v,m={'--bg':v['--bg'],'--panel':v['--card'],'--panel2':v['--card2'],'--line':v['--line'],'--sea':v['--bg2'],'--acc':v['--acc'],'--ink':v['--ink'],'--mute':v['--mut']};let c=':root:not([data-skin]){';for(const k in m)if(m[k])c+=k+':'+m[k]+';';if(v['--bg'])c+='--grid:color-mix(in srgb,'+v['--bg']+' 70%,'+(v['--card']||v['--bg'])+');';return c+'}'}catch(e){return''}}
+function inject(h){const css='<style id="lyraTheme">'+themeCss()+'@keyframes lyin{from{opacity:0}}body{animation:lyin .45s ease-out both}html.lyleave body{opacity:0;transition:opacity .17s ease-in}@media(prefers-reduced-motion:reduce){body{animation:none}}</style>';const m=h.match(/<head[^>]*>/i);return m?h.replace(m[0],m[0]+css):css+h}
+async function open(key){const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(I)},key,b64(D));const html=Z?await new Response(new Blob([pt]).stream().pipeThrough(new DecompressionStream('gzip'))).text():new TextDecoder().decode(pt);document.body.classList.add('out');await new Promise(r=>setTimeout(r,document.documentElement.className?0:180));document.open();document.write(inject(html));document.close();addBack()}
 const unck=()=>{document.documentElement.className='';document.getElementById('pw').focus()};
 /* back to Lyra: a button above the page title (in the page, not on top of it); once that scrolls away,
    a small round one appears in the bottom-left corner. Phones have no back button inside the home-screen app. */
@@ -57,7 +61,7 @@ function addBack(){try{const d=document;if(d.getElementById('lyraBack'))return;c
    +'#lyraBack2.on{opacity:1;transform:none;pointer-events:auto}@media print{#lyraBack,#lyraBack2{display:none}}'
    +'#tabs>#syncPill,#tabs>#rfBtn,#tabs>#editBtn{flex:none}';
   d.head.appendChild(st);
-  const go=e=>{e.preventDefault();location.href=location.origin+'/'};
+  const go=e=>{e.preventDefault();const u=location.origin+'/';if(matchMedia('(prefers-reduced-motion:reduce)').matches){location.replace(u);return}d.documentElement.classList.add('lyleave');setTimeout(()=>location.replace(u),170)};
   const ch='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>';
   const a=d.createElement('a');a.id='lyraBack';a.href='/';a.setAttribute('aria-label','返回 Lyra');a.innerHTML=ch+'Lyra';a.addEventListener('click',go);
   const h=d.querySelector('h1');if(h&&h.parentNode&&h.parentNode!==d.body.parentNode){h.parentNode.insertBefore(a,h)}else{a.classList.add('fixed0');d.body.appendChild(a)}
