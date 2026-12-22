@@ -6,3 +6,4 @@
 - Before rebuilding, read the live synced trip data and merge what the travellers changed (packing list, costs, logs) into the built-in data. Never ship over it.
 - The service worker must only delete caches named `cn-v<number>`: `cn-img` holds photos not yet uploaded, and other apps share this origin.
 - After every rebuild, test the wrapper itself (type the password, reload, scroll) and check that `#lyraBack` and `#lyraBack2` exist. `addBack()` must keep retrying until the page's `h1` exists.
+- On phones the way back to Lyra is the first item of the page's own bottom bar (`#bnav [data-lyra]`), so the round `#lyraBack2` is hidden there. Keep one of them visible at all times.
